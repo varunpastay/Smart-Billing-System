@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shri Vijaylaxmi Textiles - Bill Printing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <div class="controls">
+        <h2>Shri Vijaylaxmi Textiles - Bill Entry</h2>
+        <form id="bill-form">
+          <div class="field-row">
+            <label for="billNo">Bill No</label>
+            <input type="text" id="billNo" name="billNo" required />
+          </div>
+          <div class="field-row">
+            <label for="billDate">Date</label>
+            <input type="date" id="billDate" name="billDate" required />
+          </div>
+          <div class="field-row">
+            <label for="customerName">Customer Name</label>
+            <input type="text" id="customerName" name="customerName" />
+          </div>
+          <div class="field-row">
+            <label for="custMobile">Cust Mobile No</label>
+            <input type="text" id="custMobile" name="custMobile" />
+          </div>
+
+          <h3>Items</h3>
+          <table class="items-input">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>MRP</th>
+                <th>Rate</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="items-input-body">
+              <!-- rows added by JS -->
+            </tbody>
+          </table>
+          <button type="button" id="add-row-btn">Add Item Row</button>
+
+          <div class="field-row">
+            <label for="totalSale">Total Sale</label>
+            <input type="number" step="0.01" id="totalSale" name="totalSale" readonly />
+          </div>
+          <div class="field-row">
+            <label for="totalSavings">Total Savings</label>
+            <input
+              type="number"
+              step="0.01"
+              id="totalSavings"
+              name="totalSavings"
+              value="0"
+              readonly
+            />
+          </div>
+          <div class="field-row">
+            <label for="netPayable">Net Payable</label>
+            <input type="number" step="0.01" id="netPayable" name="netPayable" readonly />
+          </div>
+
+          <button type="button" id="print-btn">Print Bill</button>
+
+          <h3>Saved Bills</h3>
+          <div class="field-row">
+            <label for="savedBills">Bill No</label>
+            <select id="savedBills">
+              <option value="">-- Select --</option>
+            </select>
+            <button type="button" id="load-bill-btn">Load</button>
+          </div>
+
+          <h3>Daily Sales Report</h3>
+          <div class="field-row">
+            <label for="reportDate">Date</label>
+            <input type="date" id="reportDate" />
+            <button type="button" id="show-report-btn">Show</button>
+          </div>
+          <div id="report-summary"></div>
+          <div id="report-bills"></div>
+        </form>
+      </div>
+
+      <div class="preview-wrapper">
+        <div class="bill" id="bill">
+          <header class="bill-header">
+            <div class="logo-placeholder">
+              <img src="logo.png" alt="Shri Vijaylaxmi Textiles Logo" class="logo-image" />
+            </div>
+            <div class="shop-name">SHRI VIJAYLAXMI TEXTILES</div>
+            <div class="shop-subtitle">WHOLESALE CLOTH MERCHANTS</div>
+            <div class="shop-address">
+              <div>DODDAPETE SUBHASH CHOWK, RANIBENNUR</div>
+              <div>DIST HAVERI</div>
+              <div>WhatsApp : 9449187851</div>
+            </div>
+            <div class="gstin">GSTIN : 29BXLPP4360B1ZC</div>
+            <div class="bill-title">BILL OF SUPPLY</div>
+          </header>
+
+          <section class="bill-meta">
+            <div class="meta-row">
+              <span>Bill No : <span id="meta-billNo"></span></span>
+              <span>Date : <span id="meta-billDate"></span></span>
+            </div>
+            <div class="meta-row">
+              <span>Customer Name : <span id="meta-customerName">Cash</span></span>
+            </div>
+            <div class="meta-row">
+              <span>Cust Mobile No : <span id="meta-custMobile"></span></span>
+            </div>
+          </section>
+
+          <section class="bill-items">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-item">Item</th>
+                  <th class="col-qty">Qty.</th>
+                  <th class="col-mrp">MRP</th>
+                  <th class="col-rate">RATE</th>
+                  <th class="col-amt">Amt.</th>
+                </tr>
+              </thead>
+              <tbody id="bill-items-body">
+                <!-- Filled from form -->
+              </tbody>
+              <tfoot>
+                <tr class="totals-row">
+                  <td class="text-right">Total</td>
+                  <td id="bill-total-qty"></td>
+                  <td></td>
+                  <td></td>
+                  <td id="bill-total-sale"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <section class="bill-amount-words">
+            Rupees <span id="amount-in-words"></span> Only
+          </section>
+
+          <section class="bill-summary">
+            <div>Total Sale : <span id="summary-total-sale"></span></div>
+            <div>Total Savings : <span id="summary-total-savings"></span></div>
+            <div>Net Payable : <span id="summary-net-payable"></span></div>
+            <div>TIME : <span id="summary-time"></span></div>
+          </section>
+
+          <section class="bill-declaration">
+            <div class="declaration-title">DECLARATION</div>
+            <div>GOODS SOLD ONCE NO RETURN. NO EXCHANGE</div>
+            <div class="instagram">Instagram ID: sri_vijayalaxmi_textiles_rnr_</div>
+          </section>
+
+          <section class="bill-qr">
+            <div id="qrcode" class="qr-placeholder"></div>
+          </section>
+
+          <footer class="bill-footer">
+            THANK YOU. VISIT US AGAIN.
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,289 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b2340;
+  color: #111;
+}
+
+.app-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+}
+
+.controls {
+  flex: 1 1 280px;
+  min-width: 260px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.controls h2 {
+  margin-top: 0;
+  font-size: 18px;
+  text-align: center;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.field-row label {
+  flex: 0 0 110px;
+  font-size: 13px;
+}
+
+.field-row input {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+
+.items-input {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.items-input th,
+.items-input td {
+  border: 1px solid #ccc;
+  padding: 4px;
+  text-align: left;
+}
+
+.items-input input {
+  width: 100%;
+  border: none;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+button {
+  margin-top: 6px;
+  margin-right: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+#add-row-btn {
+  background: #e0ecff;
+}
+
+#update-preview-btn {
+  background: #0077ff;
+  color: #fff;
+}
+
+#print-btn {
+  background: #16a34a;
+  color: #fff;
+}
+
+.preview-wrapper {
+  flex: 1 1 320px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.bill {
+  background: #fff;
+  width: 280px;
+  min-height: 480px;
+  padding: 12px 10px 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+}
+
+.bill-header {
+  text-align: center;
+  border-bottom: 1px dashed #000;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.logo-placeholder {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.logo-image {
+  height: 40px;
+  width: auto;
+}
+
+.logo-mark {
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -4px;
+  line-height: 1;
+  padding: 0;
+  /* Gradient fill */
+  background: linear-gradient(90deg, #b31217, #e52d27, #7b4397, #1d2671);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Outline to give a double-lined logo feel */
+  -webkit-text-stroke: 2px #5b123f;
+  text-stroke: 2px #5b123f;
+}
+
+.shop-name {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.shop-subtitle {
+  font-size: 10px;
+}
+
+.shop-address {
+  margin-top: 2px;
+  font-size: 9px;
+}
+
+.gstin {
+  margin-top: 3px;
+}
+
+.bill-title {
+  margin-top: 4px;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.bill-meta {
+  border-bottom: 1px dashed #000;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bill-items table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bill-items th,
+.bill-items td {
+  border: 1px solid #000;
+  padding: 2px 3px;
+  text-align: left;
+}
+
+.bill-items th {
+  font-weight: bold;
+}
+
+.col-qty,
+.col-mrp,
+.col-rate,
+.col-amt {
+  text-align: right;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.bill-amount-words {
+  margin-top: 4px;
+  border-bottom: 1px dashed #000;
+  padding-bottom: 4px;
+}
+
+.bill-summary {
+  margin-top: 4px;
+  border-bottom: 1px dashed #000;
+  padding-bottom: 4px;
+}
+
+.bill-summary div {
+  display: flex;
+  justify-content: space-between;
+}
+
+#summary-net-payable {
+  font-weight: bold;
+}
+
+.bill-declaration {
+  text-align: center;
+  margin-top: 4px;
+}
+
+.declaration-title {
+  font-weight: bold;
+}
+
+.instagram {
+  margin-top: 3px;
+  font-weight: bold;
+}
+
+.bill-qr {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.qr-placeholder {
+  width: 80px;
+  height: 80px;
+  border: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+.bill-footer {
+  text-align: center;
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .controls {
+    display: none;
+  }
+
+  .app-wrapper {
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .bill {
+    box-shadow: none;
+    border: none;
+  }
+}
+
